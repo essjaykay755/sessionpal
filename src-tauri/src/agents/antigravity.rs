@@ -406,8 +406,16 @@ fn displayed_model_id(label: &str) -> Option<String> {
         None => label.as_str(),
     };
     let words: Vec<_> = name.split_ascii_whitespace().collect();
+    // Newer Gemini labels omit the generation that remains in the API ID.
+    match words.as_slice() {
+        ["gemini", codename @ ("argon" | "carbon" | "hydrogen" | "neon")] => {
+            return Some(format!("gemini-4-{codename}"));
+        }
+        ["gemini", "helium"] => return Some("gemini-helium".into()),
+        _ => {}
+    }
     let version = match words.as_slice() {
-        ["gemini", version, _, ..] | ["claude", "opus" | "sonnet" | "haiku", version] => version,
+        ["gemini", version, _, ..] | ["claude", "fable" | "opus" | "sonnet" | "haiku", version] => version,
         _ => return None,
     };
     if !version.split('.').all(|part| !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit()))

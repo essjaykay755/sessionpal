@@ -6,6 +6,138 @@
   "verifiedAt": null,
   "models": [
     {
+      "id": "claude-opus-5-6",
+      "label": "Claude Opus 5.6",
+      "family": "Anthropic",
+      "color": "#c96642",
+      "input": 4,
+      "output": 20,
+      "cacheRead": 0.2,
+      "cacheWrite": 5,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "label": "Claude Sonnet 5.6",
+      "family": "Anthropic",
+      "color": "#db8259",
+      "input": 2,
+      "output": 10,
+      "cacheRead": 0.1,
+      "cacheWrite": 2.5,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "family": "Anthropic",
+      "color": "#cc7250",
+      "input": 8,
+      "output": 40,
+      "cacheRead": 0.2,
+      "cacheWrite": 10,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-fable-5-1",
+      "label": "Claude Fable 5.1",
+      "family": "Anthropic",
+      "color": "#b5603f",
+      "input": 10,
+      "output": 50,
+      "cacheRead": 0.25,
+      "cacheWrite": 12.5,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "family": "OpenAI",
+      "color": "#3d8772",
+      "input": 8,
+      "output": 40,
+      "cacheRead": 0.4,
+      "cacheWrite": 10,
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "family": "OpenAI",
+      "color": "#48997e",
+      "input": 8,
+      "output": 40,
+      "cacheRead": 0.4,
+      "cacheWrite": 10,
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "family": "OpenAI",
+      "color": "#5fa58d",
+      "input": 2,
+      "output": 10,
+      "cacheRead": 0.1,
+      "cacheWrite": 2.5,
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "gemini-helium",
+      "label": "Gemini Helium",
+      "family": "Google",
+      "color": "#4fa3de",
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.075,
+      "cacheWrite": 1.5,
+      "source": "https://aistudio.google.com/docs/pricing#gemini-helium"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "family": "Google",
+      "color": "#74b4e0",
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.075,
+      "cacheWrite": 1.5,
+      "source": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "family": "Google",
+      "color": "#5d7ce2",
+      "input": 4,
+      "output": 20,
+      "cacheRead": 0.2,
+      "cacheWrite": 4,
+      "source": "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
+    },
+    {
+      "id": "gemini-4-argon",
+      "label": "Gemini 4 Argon",
+      "family": "Google",
+      "color": "#4a68c4",
+      "input": 4,
+      "output": 20,
+      "cacheRead": 0.2,
+      "cacheWrite": 4,
+      "source": null
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "label": "Gemini 3.8 Flash",
+      "family": "Google",
+      "color": "#86bfe4",
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.15,
+      "cacheWrite": 1.5,
+      "source": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
+    },
+    {
       "id": "gemini-4-neon",
       "label": "Gemini 4 Neon",
       "family": "Google",

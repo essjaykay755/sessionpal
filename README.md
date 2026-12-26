@@ -2,7 +2,7 @@
 
 **Your AI coding sessions, all in one place.**
 
-Latest release **v0.8.0** adds section previews and one-click navigation for long conversations.
+Latest release **v0.8.1** recognizes and prices the newest Claude, OpenAI, and Gemini models.
 
 SessionPal is a local-first desktop library for sessions from **Claude Code, Codex, Cursor, OpenCode, and Google Antigravity**. Find past conversations, explore usage, and back up sessions on your own computer.
 

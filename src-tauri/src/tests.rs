@@ -318,7 +318,7 @@ fn preserves_model_identity_without_guessing_prices() {
     assert_eq!(estimate("gpt-6.1-sol", 1_000_000, 1_000_000, 1_000_000, 1_000_000), Some(14.6));
     assert_eq!(estimate("gpt-6.1-terra", 1_000_000, 1_000_000, 1_000_000, 1_000_000), Some(7.3));
     assert_eq!(estimate("claude-opus-4-5", 1_000_000, 1_000_000, 1_000_000, 1_000_000), Some(36.75));
-    assert_eq!(estimate("claude-opus-5-6", 1000, 1000, 0, 0), None);
+    assert_eq!(estimate("claude-opus-99", 1000, 1000, 0, 0), None);
     assert!(estimate("claude-sonnet-4-5", 1000, 1000, 0, 0).is_some());
     assert!(estimate("claude-opus-5-5", 1, 0, 0, 0).unwrap() > 0.0);
 }
@@ -932,6 +932,29 @@ fn antigravity_ignores_negative_encoded_token_counts() {
 }
 
 #[test]
+fn antigravity_recognizes_current_model_labels() {
+    use crate::agents::antigravity;
+    for (serving_id, label, expected) in [
+        ("gemini-4-neon-s", "Gemini Neon (XHigh)", "gemini-4-neon"),
+        ("gemini-4-hydrogen-tiered-high", "Gemini Hydrogen (High)", "gemini-4-hydrogen"),
+        ("gemini-router", "Gemini Carbon (Low)", "gemini-4-carbon"),
+        ("gemini-4-argon-trial", "Gemini 4 Argon (High)", "gemini-4-argon"),
+        ("gemini-helium-tiered-xhigh", "Gemini Helium (XHigh)", "gemini-helium"),
+        ("claude-router", "Claude Fable 5.2 (High)", "claude-fable-5-2"),
+        ("claude-router", "Claude Opus 5.6 (Medium)", "claude-opus-5-6"),
+    ] {
+        let dir = TempDir::new().unwrap();
+        let index = antigravity_fixture(dir.path());
+        let db = Connection::open(dir.path().join("conversations/conv-1.db")).unwrap();
+        db.execute("UPDATE gen_metadata SET data = ?1", [antigravity_generation(serving_id, Some(label), 1000, 200, 5000)]).unwrap();
+        drop(db);
+        let sessions = antigravity::scan(&[index]);
+        assert!(sessions[0].models.iter().any(|model| model == expected), "{label}: {:?}", sessions[0].models);
+        assert!(sessions[0].model_usage.iter().all(|usage| usage.cost.is_some()), "{label} has no price");
+    }
+}
+
+#[test]
 fn reads_antigravity_conversations() {
     use crate::agents::antigravity;
     let dir = TempDir::new().unwrap();
@@ -1058,7 +1081,7 @@ fn codex_usage_is_split_by_the_day_it_happened() {
 
 #[test]
 fn pricing_catalog_is_shared_and_complete() {
-    assert_eq!(crate::pricing::catalog_len(), 20);
+    assert_eq!(crate::pricing::catalog_len(), 32);
     // Dated snapshots resolve to their base model; unknown models stay unpriced.
     assert_eq!(
         crate::pricing::estimate("claude-sonnet-4-5-20250929", 1_000_000, 0, 0, 0),
